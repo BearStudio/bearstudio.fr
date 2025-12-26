@@ -21,15 +21,13 @@ export async function generateStaticPaths(
   } & GetStaticPathsOptions
 ) {
   const PAGE_SIZE = 24;
-  const newsPages = await getPostsCollection({
+  const allPosts = await getPostsCollection({
     locale: params.locale,
   });
 
-  return [
-    ...params.paginate(newsPages, {
-      pageSize: PAGE_SIZE,
-    }),
-  ];
+  return params.paginate(allPosts, {
+    pageSize: PAGE_SIZE,
+  });
 }
 
 export async function getStaticPaths(params: GetStaticPathsOptions) {
